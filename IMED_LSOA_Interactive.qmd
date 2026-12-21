@@ -1,0 +1,153 @@
+---
+title: "Birmingham Index of Multiple Environmental Deprivation 2026"
+subtitle: "Interactive LSOA Mapping"
+format:
+  html:
+    page-layout: full
+    toc: true
+    toc-location: left
+    embed-resources: false
+execute:
+  echo: false
+  warning: false
+  message: false
+editor: source
+---
+
+```{r}
+
+
+#| label: setup
+#| include: false
+
+source("LSOA Maps.R")
+
+
+
+
+```
+
+# Birmingham IMED LSOA Maps
+
+Use the tabs below to explore environmental deprivation across Birmingham's 2021 LSOAs. Hover over an LSOA to view its score and national rank. For the themed maps, use the radio buttons to switch between indicators.
+
+::: {.callout-note title="Instructions"}
+
+**Understanding the maps**
+
+- The mapping covers all 659 Birmingham 2021 LSOAs.
+- Each LSOA has a Score and National Rank for the relevant IMED measure.
+- Darker shades represent higher scores, while lighter shades represent lower scores.
+- Overall IMED is shown in purple.
+- Pollution Burden is shown in blue.
+- Climate Risk is shown in orange.
+- Nature Deficit is shown in green.
+
+**How to use the maps**
+
+- Use the tabs to move between Overall IMED, Pollution Burden, Climate Risk and Nature Deficit.
+- Use the radio buttons in the top-right corner of the themed maps to switch between indicators.
+- Hover over an LSOA to view its name, Score and National Rank.
+- Use the + and - controls to zoom in and out.
+- Check the legend for the colour scale.
+
+:::
+
+
+
+## IMED Maps {.panel-tabset}
+
+::: {.panel-tabset}
+
+## Overall IMED
+
+Overall IMED Map
+
+The Index of Multiple Environmental Deprivation (IMED) maps cumulative environmental pressures across England, including climate risk, air quality, flood risk, noise and access to green space. IMED is available at street-level resolution and can also be aggregated to local geographies, including Lower Layer Super Output Areas (LSOAs).
+
+IMED brings together a range of environmental pressures to provide a consistent picture of where environmental disadvantage is greatest. These measures are organised into three key domains: Pollution Burden, Climate Risk and Nature Deficit, which together contribute to the Overall IMED measure.
+
+This interactive resource presents IMED data for Birmingham's 659 LSOAs, allowing patterns of environmental deprivation to be explored at a local level.
+
+The map provides a relative picture of cumulative environmental deprivation across Birmingham's LSOAs. A higher score indicates greater environmental deprivation, while rank 1 represents the most deprived area nationally. 
+
+Hover over an LSOA to view its overall IMED score and national rank.
+
+
+```{r}
+
+#| label: overall-map
+
+overall_map
+
+```
+
+
+
+## Pollution Burden
+Pollution Burden Map
+
+This interactive map explores pollution-related environmental pressures across Birmingham. Use the radio buttons in the top-right corner to switch between:
+
+Pollution Burden Sub-Domain
+Nitrogen Dioxide (NO2)
+Particulate Matter (PM2.5)
+Noise
+
+The NO2 and PM2.5 indicators use three-year composites of modelled air-quality data for 2021–2023, while the Noise indicator uses modelled environmental noise data. These measures provide a relative picture of areas experiencing greater or lower pollution burden rather than individual exposure.
+Hover over an LSOA to view its Score and National Rank for the selected indicator.
+
+
+
+
+
+```{r}
+#| label: pollution-map
+pollution_map
+
+```
+
+
+## Climate Risk
+
+Climate Risk Map
+
+The Climate Risk Sub-Domain combines three climate-related pressures:
+
+Flood Risk from Rivers & Seas
+Flood Risk from Surface Water
+Projected Increase in Summer Days over 28°C
+
+These indicators are combined to provide a relative picture of climate-related environmental disadvantage. The composite is intended as a screening measure, and local variation between its individual components should also be considered.
+
+Flood Risk from Rivers & Seas draws on national assessment of flood likelihood from river and coastal sources and is not a substitute for a site-specific Flood Risk Assessment.
+
+Use the radio buttons to explore the individual indicators and hover over an LSOA to view its Score and National Rank.
+
+```{r}
+#| label: climate-map
+climate_map
+
+
+```
+
+
+## Nature Deficit
+
+Nature Deficit Map
+
+The Nature Deficit Sub-Domain identifies relative disadvantage associated with the quality and accessibility of the natural environment. It combines:
+
+Lack of Access to Greenspace
+Quality Habitat Deficit
+
+The two measures are combined into a Nature Deficit score to provide a relative picture of areas experiencing greater environmental disadvantage associated with nature. As with the other IMED composites, local differences between the component indicators may be masked by the combined score.
+
+Use the radio buttons to switch indicators and hover over an LSOA to view its Score and National Rank.
+
+```{r}
+#| label: nature-map
+nature_map
+```
+
+:::
